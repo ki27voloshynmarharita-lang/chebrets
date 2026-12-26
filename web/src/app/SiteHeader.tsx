@@ -13,7 +13,7 @@ const CABINET: Record<Role, { to: string; label: string }> = {
 };
 
 const LINK_CLASS =
-  "grid min-h-12 place-items-center rounded-full px-2 font-semibold transition-colors hover:bg-tint sm:min-h-11 sm:px-4 aria-[current=page]:bg-leaf-tint aria-[current=page]:text-leaf-strong";
+  "grid min-h-12 place-items-center rounded-full px-1 font-semibold whitespace-nowrap transition-colors hover:bg-tint max-sm:text-base sm:min-h-11 sm:px-4 aria-[current=page]:bg-leaf-tint aria-[current=page]:text-leaf-strong";
 
 export function SiteHeader() {
   const role = useViewer()?.role;

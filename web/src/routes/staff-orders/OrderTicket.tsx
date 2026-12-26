@@ -19,11 +19,11 @@ export function OrderTicket({ order }: { order: Order }) {
             {contactPhone}
           </a>
         </p>
-        <p className="wrap-anywhere">
+        <p>
           {FULFILMENT_LABELS[fulfilment]}
           {address && `: ${address}`}
         </p>
-        {comment && <p className="wrap-anywhere text-muted">Коментар: {comment}</p>}
+        {comment && <p className="text-muted">Коментар: {comment}</p>}
         <OrderBill lines={order.lines} quote={order} fulfilment={fulfilment} />
       </div>
       <div className="flex flex-wrap items-center gap-3">
