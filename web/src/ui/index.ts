@@ -9,7 +9,7 @@ export { EmptyNote } from "./EmptyNote";
 export { FormShell } from "./FormShell";
 export { PageHeading } from "./PageHeading";
 export { Pager } from "./Pager";
-export { type Choice, SelectField } from "./SelectField";
+export { SelectField } from "./SelectField";
 export { Skeleton } from "./Skeleton";
 export { Sprig } from "./Sprig";
 export { SubmitButton } from "./SubmitButton";

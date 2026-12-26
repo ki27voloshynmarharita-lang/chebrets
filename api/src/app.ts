@@ -4,7 +4,7 @@ import { type BookingStores, mountBooking } from "./modules/booking/index.js";
 import { type MenuStores, mountMenu } from "./modules/menu/index.js";
 import { mountOrders, type OrderStore } from "./modules/order/index.js";
 
-export interface Stores extends MenuStores, BookingStores {
+interface Stores extends MenuStores, BookingStores {
   accounts: AccountStore;
   orders: OrderStore;
 }

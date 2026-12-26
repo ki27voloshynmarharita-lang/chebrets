@@ -1,4 +1,4 @@
-export const FUNCTION_LINES = 40;
+const FUNCTION_LINES = 40;
 export const COMPONENT_LINES = 80;
 
 const countCode = (max) => ["error", { max, skipBlankLines: true, skipComments: true }];
