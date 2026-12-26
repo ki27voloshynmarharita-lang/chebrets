@@ -1,19 +1,19 @@
-const importsOf = (types) => ({ to: { element: { types } } });
+const byElementType = (types) => ({ element: { types } });
 
-const layerPolicy = ([layer, targets]) => ({ from: { element: { types: [layer] } }, allow: importsOf(targets) });
-
-const packagePolicies = ([source, owners]) => [
+const packagePolicies = (select) => ([source, owners]) => [
   {
     disallow: { to: { module: { origin: "external", source } } },
     message: `Пакет ${source} дозволено лише в шарах: ${owners.join(", ")}.`,
   },
   {
-    from: { element: { types: owners } },
+    from: select(owners),
     allow: { to: { module: { origin: "external", source } } },
   },
 ];
 
-export const boundaryRules = ({ layers, packages, extra = [] }) => ({
+const layerPolicies = (select) => ([layer, targets]) => ({ from: select([layer]), allow: { to: select(targets) } });
+
+export const boundaryRules = ({ select = byElementType, layers = {}, packages, extra }) => ({
   "boundaries/no-unknown-files": "error",
   "boundaries/dependencies": [
     "error",
@@ -24,8 +24,8 @@ export const boundaryRules = ({ layers, packages, extra = [] }) => ({
       message: "Імпорт порушує межі шарів, описані в docs/architecture.md.",
       policies: [
         { allow: { to: { module: { origin: ["core", "external"] } } } },
-        ...Object.entries(packages).flatMap(packagePolicies),
-        ...Object.entries(layers).map(layerPolicy),
+        ...Object.entries(packages).flatMap(packagePolicies(select)),
+        ...Object.entries(layers).map(layerPolicies(select)),
         ...extra,
       ],
     },
