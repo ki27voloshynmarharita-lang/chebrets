@@ -8,6 +8,7 @@ export const namingRules = ({ withComponents = false } = {}) => {
       "error",
       { selector: "default", format: ["camelCase"] },
       { selector: "import", format: ["camelCase", "PascalCase"] },
+      { selector: "parameter", modifiers: ["unused"], format: null },
       { selector: "function", format: ["camelCase", ...component] },
       { selector: "variable", format: ["camelCase", "UPPER_CASE", ...component] },
       { selector: "variable", modifiers: ["destructured"], format: null },
