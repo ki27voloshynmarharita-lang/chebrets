@@ -74,7 +74,11 @@ export const webConfig = [
       ...namingRules({ withComponents: true }),
       "jsx-a11y-x/aria-role": ["error", { ignoreNonDOM: true }],
       "@typescript-eslint/only-throw-error": ["error", { allow: routerThrowables }],
-      "check-file/filename-naming-convention": ["error", { "**/*.tsx": "PASCAL_CASE", "**/*.ts": "KEBAB_CASE" }, { ignoreMiddleExtensions: true }],
+      "check-file/filename-naming-convention": [
+        "error",
+        { "**/*.tsx": "PASCAL_CASE", "**/*.ts": "KEBAB_CASE" },
+        { ignoreMiddleExtensions: true },
+      ],
     },
   },
   {

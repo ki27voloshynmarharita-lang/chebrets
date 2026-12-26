@@ -14,5 +14,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
 
   storeOf(context).dispatch(sessionOpened(saved));
 
-  return redirect(safeNextPath(new URL(request.url).searchParams.get("next")));
+  const start = saved.account.role === "staff" ? "/staff" : "/";
+
+  return redirect(safeNextPath(new URL(request.url).searchParams.get("next"), start));
 }

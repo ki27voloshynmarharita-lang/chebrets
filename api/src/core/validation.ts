@@ -8,12 +8,14 @@ export interface ZodProvider extends FastifyTypeProvider {
   validator: this["schema"] extends z.ZodType ? z.output<this["schema"]> : unknown;
 }
 
-export const compileZodValidator: FastifySchemaCompiler<z.ZodType> = ({ schema }) => (input) => {
-  const result = schema.safeParse(input);
+export const compileZodValidator: FastifySchemaCompiler<z.ZodType> =
+  ({ schema }) =>
+  (input) => {
+    const result = schema.safeParse(input);
 
-  if (result.success) {
-    return { value: result.data };
-  }
+    if (result.success) {
+      return { value: result.data };
+    }
 
-  return { error: new Failure("VALIDATION", "Перевірте введені дані", fieldMessages(result.error)) };
-};
+    return { error: new Failure("VALIDATION", "Перевірте введені дані", fieldMessages(result.error)) };
+  };

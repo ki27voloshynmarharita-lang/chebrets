@@ -30,11 +30,11 @@ const invalid = (values: VisitValues, fields: Record<string, string>): VisitSear
   problem: { message: PROBLEM_MESSAGE, fields },
 });
 
-export function readVisitSearch(url: string, initial: VisitValues = defaultVisit()): VisitSearch {
+export function readVisitSearch(url: string, booked?: VisitValues): VisitSearch {
   const params = Object.fromEntries(new URL(url).searchParams);
-  const values = { ...initial, ...params };
+  const values = { ...(booked ?? defaultVisit()), ...params };
 
-  if (!("date" in params)) {
+  if (!booked && !("date" in params)) {
     return { values, visit: null, problem: null };
   }
 

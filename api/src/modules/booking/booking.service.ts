@@ -1,4 +1,13 @@
-import { type Booking, type BookingInput, bookingMoves, type BookingStatus, holdsTable, type Reschedule, type Viewer, type VisitQuery } from "@chebrets/contracts";
+import {
+  type Booking,
+  type BookingInput,
+  bookingMoves,
+  type BookingStatus,
+  holdsTable,
+  type Reschedule,
+  type Viewer,
+  type VisitQuery,
+} from "@chebrets/contracts";
 
 import { Failure } from "../../core/failure.js";
 import { ensureMove, visibleTo } from "../../core/ownership.js";

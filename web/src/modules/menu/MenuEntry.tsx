@@ -13,7 +13,7 @@ interface MenuEntryProps {
 
 export function MenuEntry({ dish, action }: MenuEntryProps) {
   return (
-    <article className="grid h-full grid-cols-[minmax(0,1fr)_auto] content-start gap-x-4 gap-y-1 border-b border-line py-5">
+    <article className="grid h-full grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-4 gap-y-1 border-b border-line py-5">
       <div className="col-span-2 flex min-w-0 items-baseline gap-2">
         <ViewTransition name={`dish-${dish.id}`} share="auto">
           <h3 className="min-w-0 text-2xl">
@@ -27,7 +27,7 @@ export function MenuEntry({ dish, action }: MenuEntryProps) {
       </div>
       <div className="min-w-0">
         <p className="text-muted">
-          {dish.description} {dish.weightGrams} г
+          {dish.description} {`${dish.weightGrams}\u00a0г`}
         </p>
         <DietMarks diets={dish.diets} />
       </div>

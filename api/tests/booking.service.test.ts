@@ -55,7 +55,9 @@ describe("створення бронювання", () => {
 
   it("гостей може бути рівно стільки, скільки місць, але не більше", async () => {
     await expect(service.create(GUEST, input({ guests: 6 }))).resolves.toMatchObject({ guests: 6 });
-    await expect(service.create(GUEST, input({ guests: 7, date: "2030-05-12" }))).rejects.toMatchObject({ fields: { guests: expect.any(String) as string } });
+    await expect(service.create(GUEST, input({ guests: 7, date: "2030-05-12" }))).rejects.toMatchObject({
+      fields: { guests: expect.any(String) as string },
+    });
   });
 
   it("закритий столик не бронюється", async () => {

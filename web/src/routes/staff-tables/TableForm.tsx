@@ -18,8 +18,10 @@ export function TableForm({ table }: { table?: Table }) {
       <fetcher.Form method="post" noValidate>
         <FormShell problem={fetcher.data} isBusy={fetcher.state !== "idle"}>
           {table && <input type="hidden" name="id" value={table.id} />}
-          <div className="grid grid-cols-[minmax(0,1fr)_5rem_7rem] items-start gap-3">
-            <TextField label="Назва" name="label" required maxLength={20} defaultValue={values.label} />
+          <div className="grid grid-cols-2 items-start gap-3">
+            <div className="col-span-2">
+              <TextField label="Назва" name="label" required maxLength={20} defaultValue={values.label} />
+            </div>
             <TextField label="Місць" name="seats" required inputMode="numeric" defaultValue={values.seats} />
             <SelectField label="Зона" name="zone" choices={zoneChoices} defaultValue={values.zone} />
           </div>

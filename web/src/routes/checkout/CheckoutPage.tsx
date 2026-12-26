@@ -51,7 +51,7 @@ export function CheckoutPage() {
               <TextArea label="Коментар до замовлення" name="comment" maxLength={300} />
             </div>
             <aside aria-label="Рахунок" className="grid content-start gap-6 rounded-3xl bg-tint p-6">
-              <OrderBill lines={lines} quote={quote} />
+              <OrderBill lines={lines} quote={quote} fulfilment={fulfilment} />
               <SubmitButton busyLabel="Надсилаю...">Замовити за {formatMoney(quote.total)}</SubmitButton>
             </aside>
           </div>

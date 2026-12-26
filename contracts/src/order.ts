@@ -9,7 +9,11 @@ export const MAX_LINE_QUANTITY = 20;
 
 const orderLineSchema = z.object({
   dishId: idSchema,
-  quantity: z.number().int("Кількість має бути цілою").min(1, "Щонайменше 1 порція").max(MAX_LINE_QUANTITY, `Щонайбільше ${MAX_LINE_QUANTITY} порцій`),
+  quantity: z
+    .number()
+    .int("Кількість має бути цілою")
+    .min(1, "Щонайменше 1 порція")
+    .max(MAX_LINE_QUANTITY, `Щонайбільше ${MAX_LINE_QUANTITY} порцій`),
 });
 
 const orderLinesSchema = z

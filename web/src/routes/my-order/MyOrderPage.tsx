@@ -14,7 +14,11 @@ export function MyOrderPage() {
 
   return (
     <>
-      <PageHeading title="Замовлення" lead={`Оформлено ${formatMoment(order.createdAt)}`} actions={<CancelOrder order={order} role="guest" />} />
+      <PageHeading
+        title="Замовлення"
+        lead={`Оформлено ${formatMoment(order.createdAt)}`}
+        actions={<CancelOrder order={order} role="guest" />}
+      />
       <div className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-8">
         {status === "cancelled" ? <OrderStatusBadge status={status} /> : <OrderSteps status={status} />}
         <p>
@@ -23,7 +27,7 @@ export function MyOrderPage() {
         </p>
         {comment && <p className="text-muted">Коментар: {comment}</p>}
         <div className="rounded-3xl bg-tint p-6">
-          <OrderBill lines={order.lines} quote={order} />
+          <OrderBill lines={order.lines} quote={order} fulfilment={fulfilment} />
         </div>
         <div>
           <ButtonLink to="/account/orders" tone="bare">

@@ -22,7 +22,16 @@ export const dishFormSchema = z
   .transform(({ "diets[]": diets, ...dish }) => ({ ...dish, diets }))
   .pipe(dishInputSchema);
 
-const BLANK_DISH = { title: "", description: "", categoryId: "", price: "", weightGrams: "", diets: [] as Diet[], isAvailable: true, photoUrl: "" };
+const BLANK_DISH = {
+  title: "",
+  description: "",
+  categoryId: "",
+  price: "",
+  weightGrams: "",
+  diets: [] as Diet[],
+  isAvailable: true,
+  photoUrl: "",
+};
 
 export function toDishValues(dish: Dish | undefined): typeof BLANK_DISH {
   if (!dish) {

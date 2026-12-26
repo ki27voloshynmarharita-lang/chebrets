@@ -24,7 +24,15 @@ export function VisitForm({ action = ".", values, problem, isBusy }: VisitFormPr
     <Form action={action} noValidate>
       <FormShell problem={problem} isBusy={isBusy}>
         <div className="grid grid-cols-2 items-start gap-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto]">
-          <TextField label="Дата" name="date" type="date" required min={today} max={addDays(today, BOOKING_HORIZON_DAYS)} defaultValue={values.date} />
+          <TextField
+            label="Дата"
+            name="date"
+            type="date"
+            required
+            min={today}
+            max={addDays(today, BOOKING_HORIZON_DAYS)}
+            defaultValue={values.date}
+          />
           <SelectField label="Початок" name="startTime" choices={startChoices} defaultValue={values.startTime} />
           <SelectField label="Тривалість" name="durationMinutes" choices={durationChoices} defaultValue={values.durationMinutes} />
           <TextField label="Гостей" name="guests" type="number" required min={1} max={20} defaultValue={values.guests} />

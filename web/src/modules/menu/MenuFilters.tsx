@@ -21,11 +21,23 @@ export function MenuFilters({ categories, filter }: MenuFiltersProps) {
   const categoryChoices = [{ value: "", label: "Усі розділи" }, ...categories.map(({ id, title }) => ({ value: id, label: title }))];
 
   return (
-    <Form role="search" 
+    <Form
+      role="search"
       onChange={({ currentTarget }) => {
         submitSoon(currentTarget);
-      }} className="mb-10 grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]">
-      <TextField label="Пошук" name="search" type="search" maxLength={60} placeholder="Борщ, гриби, чебрець" defaultValue={filter.search} />
+      }}
+      className="mb-10 grid grid-cols-2 items-end gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]"
+    >
+      <div className="max-lg:col-span-2">
+        <TextField
+          label="Пошук"
+          name="search"
+          type="search"
+          maxLength={60}
+          placeholder="Борщ, гриби, чебрець"
+          defaultValue={filter.search}
+        />
+      </div>
       <SelectField label="Розділ" name="category" choices={categoryChoices} defaultValue={filter.category} />
       <SelectField label="Особливості" name="diet" choices={dietChoices} defaultValue={filter.diet} />
       <SelectField label="Порядок" name="sort" choices={sortChoices} defaultValue={filter.sort} />

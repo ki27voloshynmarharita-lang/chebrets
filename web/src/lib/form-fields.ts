@@ -2,11 +2,7 @@ import { z } from "zod";
 
 const KOPIYKAS_IN_HRYVNIA = 100;
 
-export const wholeNumberField = z
-  .string()
-  .trim()
-  .regex(/^\d+$/, "Вкажіть ціле число")
-  .transform(Number);
+export const wholeNumberField = z.string().trim().regex(/^\d+$/, "Вкажіть ціле число").transform(Number);
 
 export const moneyField = z
   .string()

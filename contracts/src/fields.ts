@@ -10,10 +10,16 @@ export const personNameSchema = z
   .min(2, "Імʼя має містити щонайменше 2 символи")
   .max(60, "Імʼя задовге: до 60 символів");
 
+function normalizePhone(value: string): string {
+  const compact = value.replace(/[\s()-]/g, "");
+
+  return /^0\d{9}$/.test(compact) ? `+38${compact}` : compact;
+}
+
 export const phoneSchema = z
   .string("Вкажіть телефон")
-  .trim()
-  .regex(/^\+380\d{9}$/, "Телефон у форматі +380501234567");
+  .transform(normalizePhone)
+  .pipe(z.string().regex(/^\+380\d{9}$/, "Телефон у форматі +380501234567"));
 
 export const pageQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),

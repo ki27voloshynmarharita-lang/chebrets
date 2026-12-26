@@ -1,17 +1,21 @@
 const byElementType = (types) => ({ element: { types } });
 
-const packagePolicies = (select) => ([source, owners]) => [
-  {
-    disallow: { to: { module: { origin: "external", source } } },
-    message: `Пакет ${source} дозволено лише в шарах: ${owners.join(", ")}.`,
-  },
-  {
-    from: select(owners),
-    allow: { to: { module: { origin: "external", source } } },
-  },
-];
+const packagePolicies =
+  (select) =>
+  ([source, owners]) => [
+    {
+      disallow: { to: { module: { origin: "external", source } } },
+      message: `Пакет ${source} дозволено лише в шарах: ${owners.join(", ")}.`,
+    },
+    {
+      from: select(owners),
+      allow: { to: { module: { origin: "external", source } } },
+    },
+  ];
 
-const layerPolicies = (select) => ([layer, targets]) => ({ from: select([layer]), allow: { to: select(targets) } });
+const layerPolicies =
+  (select) =>
+  ([layer, targets]) => ({ from: select([layer]), allow: { to: select(targets) } });
 
 export const boundaryRules = ({ select = byElementType, layers = {}, packages, extra }) => ({
   "boundaries/no-unknown-files": "error",

@@ -14,7 +14,7 @@ export interface CategoryStore {
   remove(id: string): Promise<boolean>;
 }
 
-const titleTaken = () => invalidField("title", "Категорія з такою назвою вже є");
+const titleTaken = () => invalidField("title", "Розділ із такою назвою вже є");
 
 function toCategory(stored: CategoryInput & { _id: Types.ObjectId }): Category {
   return { id: stored._id.toString(), title: stored.title, position: stored.position };
