@@ -65,7 +65,7 @@ export const webConfig = [
     languageOptions: { globals: globals.browser },
     settings: { "boundaries/elements": elements, "boundaries/include": ["web/src/**/*.{ts,tsx}"] },
     rules: {
-      ...boundaryRules({ layers: {}, packages, extra: publicPolicies }),
+      ...boundaryRules({ packages, extra: publicPolicies }),
       ...namingRules({ withComponents: true }),
       "check-file/filename-naming-convention": ["error", { "**/*.tsx": "PASCAL_CASE", "**/*.ts": "KEBAB_CASE" }, { ignoreMiddleExtensions: true }],
     },

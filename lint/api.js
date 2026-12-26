@@ -2,19 +2,20 @@ import globals from "globals";
 
 import { boundaryRules } from "./boundaries.js";
 
-const moduleFile = (type) => ({
-  type,
-  pattern: `api/src/modules/*/*.${type}.ts`,
-  partialMatch: false,
-  capture: ["domain", "name"],
+const moduleFile = (category) => ({
+  category,
+  pattern: `api/src/modules/*/*.${category}.ts`,
+  capture: ["domain"],
 });
 
-const elements = [
+const files = [
   ...["route", "handler", "service", "store", "model"].map(moduleFile),
-  { type: "module", pattern: "api/src/modules/*/index.ts", partialMatch: false, capture: ["domain"] },
-  { type: "core", pattern: "api/src/core/*.ts", partialMatch: false },
-  { type: "app", pattern: "api/src/*.ts", partialMatch: false },
+  { category: "module", pattern: "api/src/modules/*/index.ts", capture: ["domain"] },
+  { category: "core", pattern: "api/src/core/*.ts" },
+  { category: "app", pattern: "api/src/*.ts" },
 ];
+
+const byCategory = (categories, extra = {}) => ({ file: { categories, ...extra } });
 
 const layers = {
   app: ["app", "core", "module"],
@@ -27,7 +28,7 @@ const layers = {
   core: ["core"],
 };
 
-const SAME_DOMAIN = { domain: "{{ from.element.captured.domain }}" };
+const SAME_DOMAIN = { captured: { domain: "{{ from.file.captured.domain }}" } };
 
 const insideDomain = {
   module: ["route", "handler", "service", "store"],
@@ -37,13 +38,13 @@ const insideDomain = {
 };
 
 const domainPolicies = Object.entries(insideDomain).map(([layer, targets]) => ({
-  from: { element: { types: [layer] } },
-  allow: { to: { element: { types: targets, captured: SAME_DOMAIN } } },
+  from: byCategory([layer]),
+  allow: { to: byCategory(targets, SAME_DOMAIN) },
 }));
 
 const serviceKnowsStoreType = {
-  from: { element: { types: ["service"] } },
-  allow: { to: { element: { types: ["store"], captured: SAME_DOMAIN } }, dependency: { kind: "type" } },
+  from: byCategory(["service"]),
+  allow: { to: byCategory(["store"], SAME_DOMAIN), dependency: { kind: "type" } },
 };
 
 const packages = {
@@ -64,9 +65,9 @@ export const apiConfig = [
   },
   {
     files: ["api/src/**/*.ts"],
-    settings: { "boundaries/elements": elements, "boundaries/include": ["api/src/**/*.ts"] },
+    settings: { "boundaries/files": files, "boundaries/include": ["api/src/**/*.ts"] },
     rules: {
-      ...boundaryRules({ layers, packages, extra: [...domainPolicies, serviceKnowsStoreType] }),
+      ...boundaryRules({ select: byCategory, layers, packages, extra: [...domainPolicies, serviceKnowsStoreType] }),
       "no-restricted-properties": [
         "error",
         { object: "process", property: "env", message: "Змінні оточення читає лише api/src/core/config.ts." },
