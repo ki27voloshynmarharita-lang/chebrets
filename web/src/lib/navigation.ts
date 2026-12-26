@@ -8,9 +8,9 @@ export function signInPath(currentUrl: string): string {
   return `/sign-in?${new URLSearchParams({ next: `${pathname}${search}` }).toString()}`;
 }
 
-export function safeNextPath(next: string | null): string {
+export function safeNextPath(next: string | null, fallback = HOME): string {
   if (!next?.startsWith("/") || next.startsWith("//") || next.includes("\\")) {
-    return HOME;
+    return fallback;
   }
 
   return next;
