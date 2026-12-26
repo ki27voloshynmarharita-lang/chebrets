@@ -2,7 +2,7 @@ const LOCALE = "uk-UA";
 const KOPIYKAS_IN_HRYVNIA = 100;
 const NOON = "T12:00:00";
 
-const moneyFormat = new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const moneyFormat = new Intl.NumberFormat(LOCALE, { minimumFractionDigits: 2, trailingZeroDisplay: "stripIfInteger" });
 const dateFormat = new Intl.DateTimeFormat(LOCALE, { weekday: "short", day: "numeric", month: "long" });
 const momentFormat = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
