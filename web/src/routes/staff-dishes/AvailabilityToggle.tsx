@@ -8,6 +8,7 @@ export function AvailabilityToggle({ dish }: { dish: Dish }) {
   const fetcher = useFetcher<FormProblem | null>();
   const sent = fetcher.formData?.get("isAvailable");
   const isAvailable = sent ? sent === "true" : dish.isAvailable;
+  const label = isAvailable ? "Є сьогодні" : "Немає";
 
   return (
     <fetcher.Form method="post">
@@ -17,10 +18,10 @@ export function AvailabilityToggle({ dish }: { dish: Dish }) {
         type="submit"
         size="small"
         tone={isAvailable ? "leaf" : "quiet"}
-        aria-pressed={isAvailable}
-        aria-label={`В наявності: ${dish.title}`}
+
+        aria-label={`${label}: ${dish.title}`}
       >
-        {isAvailable ? "Є сьогодні" : "Немає"}
+        {label}
       </Button>
       {fetcher.data && (
         <p role="alert" className="text-base font-semibold text-alarm">

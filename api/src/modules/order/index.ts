@@ -7,7 +7,7 @@ import type { OrderStore } from "./order.store.js";
 
 export { orderStore, type OrderStore } from "./order.store.js";
 
-export interface OrderDependencies {
+interface OrderDependencies {
   orders: OrderStore;
   findDishes: FindDishes;
 }

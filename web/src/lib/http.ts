@@ -14,7 +14,7 @@ export interface HttpFailure {
   fields: Record<string, string>;
 }
 
-export type HttpResult = { data: unknown } | { error: HttpFailure };
+type HttpResult = { data: unknown } | { error: HttpFailure };
 
 const TIMEOUT_MS = 20_000;
 const NO_RESPONSE = 0;

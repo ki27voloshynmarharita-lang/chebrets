@@ -16,7 +16,7 @@ export function QuantityPicker({ dish }: { dish: Pick<Dish, "id" | "title" | "is
       <Button
         size="small"
         tone="quiet"
-        aria-label={`Додати в кошик: ${dish.title}`}
+        aria-label={`До кошика: ${dish.title}`}
         onClick={() => {
           setQuantity(1);
         }}
