@@ -25,7 +25,7 @@ export function handleFailure(error: FastifyError | Failure, request: FastifyReq
     request.log.error(error);
   }
 
-  return reply.code(failure.statusCode).send(failure.toBody());
+  return reply.code(error.statusCode ?? failure.statusCode).send(failure.toBody());
 }
 
 export function handleUnknownRoute(): never {
