@@ -75,6 +75,10 @@ export const apiConfig = [
     },
   },
   {
+    files: ["api/src/**/*.model.ts"],
+    rules: { "@typescript-eslint/no-unsafe-class-instance-assignment": "off" },
+  },
+  {
     files: ["api/src/core/config.ts"],
     rules: { "no-restricted-properties": "off" },
   },
