@@ -23,7 +23,7 @@ export function HomePage() {
       <section className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6">
         <div className="animate-rise">
           <h1 className="text-6xl sm:text-8xl lg:text-9xl">
-            Борщ, вареники <span className="text-bloom">і дрібка чебрецю</span>
+            Борщ, вареники <span className="text-bloom">{"і\u00a0дрібка чебрецю"}</span>
           </h1>
           <p className="mt-5 max-w-prose text-xl text-muted">Українська кухня без поспіху. Забронюйте столик або замовте страви додому.</p>
           <div className="mt-7 flex flex-wrap gap-3">
