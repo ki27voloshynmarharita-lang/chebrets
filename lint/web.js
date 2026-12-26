@@ -39,7 +39,7 @@ const packages = {
   "react-dom": ["entry"],
   "react-dom/*": ["entry"],
   "react-router/dom": ["entry", "app"],
-  zod: ["module", "lib"],
+  zod: ["app", "module", "lib"],
 };
 
 const routerThrowables = [
@@ -72,6 +72,7 @@ export const webConfig = [
     rules: {
       ...boundaryRules({ packages, extra: publicPolicies }),
       ...namingRules({ withComponents: true }),
+      "jsx-a11y-x/aria-role": ["error", { ignoreNonDOM: true }],
       "@typescript-eslint/only-throw-error": ["error", { allow: routerThrowables }],
       "check-file/filename-naming-convention": ["error", { "**/*.tsx": "PASCAL_CASE", "**/*.ts": "KEBAB_CASE" }, { ignoreMiddleExtensions: true }],
     },

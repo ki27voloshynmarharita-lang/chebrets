@@ -18,3 +18,5 @@ export const switchField = z
   .literal("on")
   .optional()
   .transform((value) => value === "on");
+
+export const recordSchema = z.object({ id: z.string() });
