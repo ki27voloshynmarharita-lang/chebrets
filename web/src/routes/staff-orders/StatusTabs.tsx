@@ -4,7 +4,10 @@ import { Link } from "react-router";
 import { ORDER_STATUS_LABELS } from "../../modules/order";
 
 export function StatusTabs({ current }: { current: OrderStatus | undefined }) {
-  const tabs = [{ to: "?", label: "Усі", status: undefined }, ...ORDER_STATUSES.map((status) => ({ to: `?status=${status}`, label: ORDER_STATUS_LABELS[status], status }))];
+  const tabs = [
+    { to: "?", label: "Усі", status: undefined },
+    ...ORDER_STATUSES.map((status) => ({ to: `?status=${status}`, label: ORDER_STATUS_LABELS[status], status })),
+  ];
 
   return (
     <nav aria-label="Статус замовлення" className="mb-6 flex flex-wrap gap-2">
