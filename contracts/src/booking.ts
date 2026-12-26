@@ -28,6 +28,7 @@ export const visitQuerySchema = z.object({
   ...visitFields,
   durationMinutes: z.coerce.number().pipe(durationSchema),
   guests: z.coerce.number().pipe(guestsSchema),
+  bookingId: idSchema.optional(),
 });
 
 export const rescheduleSchema = visitSchema.extend({ tableId: idSchema });
@@ -43,6 +44,7 @@ export const bookingStatusSchema = z.object({ status: z.enum(BOOKING_STATUSES) }
 export const bookingDayQuerySchema = z.object({ date: z.iso.date("Оберіть дату") });
 
 export type Visit = z.infer<typeof visitSchema>;
+export type VisitQuery = z.infer<typeof visitQuerySchema>;
 export type Reschedule = z.infer<typeof rescheduleSchema>;
 export type BookingInput = z.infer<typeof bookingInputSchema>;
 
