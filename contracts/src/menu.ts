@@ -1,14 +1,13 @@
 import { z } from "zod";
 
 import { idSchema } from "./fields.js";
+import { MAX_ORDER_LINES } from "./order.js";
 
 export const DIETS = ["vegetarian", "vegan", "spicy", "gluten-free"] as const;
 export const DISH_SORTS = ["menu", "price-asc", "price-desc", "title"] as const;
 
 export type Diet = (typeof DIETS)[number];
 export type DishSort = (typeof DISH_SORTS)[number];
-
-const MAX_CART_DISHES = 40;
 
 export const categoryInputSchema = z.object({
   title: z.string("Вкажіть назву").trim().min(2, "Назва має містити щонайменше 2 символи").max(40, "Назва задовга: до 40 символів"),
@@ -33,7 +32,7 @@ export const dishInputSchema = z.object({
 const idListSchema = z
   .string()
   .transform((value) => value.split(","))
-  .pipe(z.array(idSchema).max(MAX_CART_DISHES));
+  .pipe(z.array(idSchema).max(MAX_ORDER_LINES));
 
 export const dishQuerySchema = z.object({
   search: z.string().trim().max(60).optional(),
