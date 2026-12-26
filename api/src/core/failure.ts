@@ -33,3 +33,11 @@ export class Failure extends Error {
 export function invalidField(field: string, message: string): Failure {
   return new Failure("VALIDATION", message, { [field]: message });
 }
+
+export function requireFound<Item>(item: Item | null, message: string): Item {
+  if (item === null) {
+    throw new Failure("NOT_FOUND", message);
+  }
+
+  return item;
+}
