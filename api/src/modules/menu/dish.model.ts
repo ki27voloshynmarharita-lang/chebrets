@@ -22,7 +22,7 @@ export const dishModel = defineModel("Dish", dishSchema, {
   title: { bsonType: "string", minLength: 1 },
   categoryId: { bsonType: "objectId" },
   price: { bsonType: "number", minimum: 1, multipleOf: 1 },
-  weightGrams: { bsonType: "number", minimum: 1 },
+  weightGrams: { bsonType: "number", minimum: 1, multipleOf: 1 },
   diets: { bsonType: "array", items: { enum: DIETS } },
   isAvailable: { bsonType: "bool" },
 });
