@@ -15,7 +15,7 @@ interface DishServiceOptions {
 export function createDishService({ dishes, categories }: DishServiceOptions) {
   const requireCategory = async (categoryId: string) => {
     if (!(await categories.exists(categoryId))) {
-      throw invalidField("categoryId", "Такої категорії немає");
+      throw invalidField("categoryId", "Такого розділу немає");
     }
   };
 

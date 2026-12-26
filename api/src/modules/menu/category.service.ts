@@ -5,7 +5,7 @@ import { Failure, requireFound } from "../../core/failure.js";
 import type { CategoryStore } from "./category.store.js";
 import type { DishStore } from "./dish.store.js";
 
-const NOT_FOUND = "Категорію не знайдено";
+const NOT_FOUND = "Розділ не знайдено";
 
 interface CategoryServiceOptions {
   categories: CategoryStore;
@@ -23,7 +23,7 @@ export function createCategoryService({ categories, dishes }: CategoryServiceOpt
 
     async remove(id: string): Promise<void> {
       if (await dishes.hasInCategory(id)) {
-        throw new Failure("CONFLICT", "У категорії є страви. Спершу перенесіть або видаліть їх");
+        throw new Failure("CONFLICT", "У розділі є страви. Спершу перенесіть або видаліть їх");
       }
 
       if (!(await categories.remove(id))) {
