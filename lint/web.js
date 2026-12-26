@@ -42,6 +42,11 @@ const packages = {
   zod: ["module", "lib"],
 };
 
+const routerThrowables = [
+  { from: "lib", name: "Response" },
+  { from: "package", package: "react-router", name: "DataWithResponseInit" },
+];
+
 const DOM_LOOKUPS = ["getElementById", "querySelector", "querySelectorAll", "getElementsByClassName"];
 
 const componentRules = {
@@ -67,12 +72,17 @@ export const webConfig = [
     rules: {
       ...boundaryRules({ packages, extra: publicPolicies }),
       ...namingRules({ withComponents: true }),
+      "@typescript-eslint/only-throw-error": ["error", { allow: routerThrowables }],
       "check-file/filename-naming-convention": ["error", { "**/*.tsx": "PASCAL_CASE", "**/*.ts": "KEBAB_CASE" }, { ignoreMiddleExtensions: true }],
     },
   },
   {
     files: ["web/src/**/*.tsx"],
     rules: componentRules,
+  },
+  {
+    files: ["web/src/lib/store-context.ts"],
+    rules: { "@eslint-react/naming-convention-context-name": "off" },
   },
   {
     files: ["web/src/main.tsx"],
