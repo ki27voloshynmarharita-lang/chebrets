@@ -8,7 +8,7 @@ export function CartSummary({ lines, canOrder }: { lines: OrderedDish[]; canOrde
   const untilFree = FREE_DELIVERY_FROM - subtotal;
 
   return (
-    <aside aria-label="Підсумок" className="grid content-start gap-4 rounded-3xl bg-tint p-6">
+    <aside aria-label="Підсумок" className="grid content-start gap-4 self-start rounded-3xl bg-tint p-6">
       <p className="flex items-baseline justify-between gap-4 font-display text-3xl font-semibold">
         Страви <span>{formatMoney(subtotal)}</span>
       </p>
