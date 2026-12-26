@@ -23,6 +23,7 @@ const layers = {
   handler: ["core"],
   service: ["core"],
   store: ["core"],
+  model: ["core"],
   core: ["core"],
 };
 
