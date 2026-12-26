@@ -1,4 +1,5 @@
 import { data, redirect } from "react-router";
+import { z } from "zod";
 
 import type { HttpFailure } from "./http";
 import { signInPath } from "./navigation";
@@ -10,6 +11,8 @@ interface LoaderArgs {
 }
 
 const UNAUTHORIZED = 401;
+
+const thrownFailureSchema = z.object({ data: z.object({ message: z.string() }) });
 
 export async function load<Data>({ context, request }: LoaderArgs, call: ApiCall<Data>): Promise<Data> {
   try {
@@ -23,4 +26,8 @@ export async function load<Data>({ context, request }: LoaderArgs, call: ApiCall
 
     throw data(failure, { status: failure.status || 503 });
   }
+}
+
+export function failureMessage(error: unknown): string {
+  return thrownFailureSchema.safeParse(error).data?.data.message ?? "Не вдалося завантажити дані";
 }
