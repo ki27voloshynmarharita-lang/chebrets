@@ -34,6 +34,7 @@ const insideDomain = {
   module: ["route", "handler", "service", "store"],
   route: ["handler"],
   handler: ["service"],
+  service: ["service"],
   store: ["model"],
 };
 
