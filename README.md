@@ -2,9 +2,9 @@
 
 Вебзастосунок для закладу ресторанного господарства: меню, бронювання столиків та онлайн-замовлення. Рівень складності A: клієнт на React і TypeScript, власний REST API на Fastify, база даних MongoDB, вхід за JWT.
 
-- Застосунок: _посилання зʼявиться після розгортання_
-- API: _посилання зʼявиться після розгортання_
-- Макет Figma: _посилання зʼявиться після публікації_
+- Застосунок: https://chebrets-cafe.netlify.app
+- API: https://chebretsapi-production.up.railway.app/api
+- Макет Figma: https://www.figma.com/design/qFajPUC19zGVjjHIhURY6g
 
 ## Можливості
 
