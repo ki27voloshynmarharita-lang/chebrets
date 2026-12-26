@@ -13,8 +13,8 @@ export function CategoryForm({ category, nextPosition }: CategoryFormProps) {
   const fetcher = useFetcher<FormProblem | null>();
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <fetcher.Form method="post" noValidate className="min-w-0 flex-1">
+    <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <fetcher.Form method="post" noValidate className="min-w-0">
         <FormShell problem={fetcher.data} isBusy={fetcher.state !== "idle"}>
           {category && <input type="hidden" name="id" value={category.id} />}
           <div className="grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_6rem_auto]">
