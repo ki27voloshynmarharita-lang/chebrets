@@ -47,7 +47,11 @@ export const orderModel = defineModel("Order", orderSchema, {
   lines: {
     bsonType: "array",
     minItems: 1,
-    items: { bsonType: "object", required: ["price", "quantity"], properties: { price: money, quantity: { bsonType: "number", minimum: 1 } } },
+    items: {
+      bsonType: "object",
+      required: ["price", "quantity"],
+      properties: { price: money, quantity: { bsonType: "number", minimum: 1 } },
+    },
   },
   subtotal: money,
   deliveryFee: money,

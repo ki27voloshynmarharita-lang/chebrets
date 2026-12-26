@@ -20,7 +20,8 @@ export interface SeatingOptions {
   now: () => Date;
 }
 
-const bySeats = (first: Table, second: Table) => first.seats - second.seats || first.label.localeCompare(second.label, "uk", { numeric: true });
+const bySeats = (first: Table, second: Table) =>
+  first.seats - second.seats || first.label.localeCompare(second.label, "uk", { numeric: true });
 
 export function createSeatingService({ bookings, tables, now }: SeatingOptions) {
   const ensureVisitTime = (visit: Visit) => {

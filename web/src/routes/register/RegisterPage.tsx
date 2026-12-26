@@ -19,14 +19,7 @@ export function RegisterPage() {
             <TextField label="Імʼя" name="name" required autoComplete="name" />
             <TextField label="Телефон" name="phone" type="tel" required autoComplete="tel" placeholder="+380501234567" />
             <TextField label="Пошта" name="email" type="email" required autoComplete="email" />
-            <TextField
-              label="Пароль"
-              name="password"
-              type="password"
-              required
-              autoComplete="new-password"
-              hint="Щонайменше 8 символів"
-            />
+            <TextField label="Пароль" name="password" type="password" required autoComplete="new-password" hint="Щонайменше 8 символів" />
             <SubmitButton busyLabel="Реєструю...">Зареєструватися</SubmitButton>
           </div>
         </FormShell>

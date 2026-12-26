@@ -11,7 +11,9 @@ const ITEM = "/api/orders/:id";
 export function orderRoutes(api: Api, handlers: OrderHandlers): void {
   api.get("/api/staff/orders", { onRequest: staffOnly, schema: { querystring: orderQuerySchema } }, ({ query }) => handlers.listAll(query));
 
-  api.get(COLLECTION, { onRequest: signedIn, schema: { querystring: pageQuerySchema } }, ({ user, query }) => handlers.listOwn(user, query));
+  api.get(COLLECTION, { onRequest: signedIn, schema: { querystring: pageQuerySchema } }, ({ user, query }) =>
+    handlers.listOwn(user, query),
+  );
 
   api.post(COLLECTION, { onRequest: signedIn, schema: { body: orderInputSchema } }, ({ user, body }, reply) =>
     handlers.place(user, body, reply),

@@ -13,7 +13,13 @@ export function AvailabilityToggle({ dish }: { dish: Dish }) {
     <fetcher.Form method="post">
       <input type="hidden" name="id" value={dish.id} />
       <input type="hidden" name="isAvailable" value={String(!isAvailable)} />
-      <Button type="submit" size="small" tone={isAvailable ? "leaf" : "quiet"} aria-pressed={isAvailable} aria-label={`В наявності: ${dish.title}`}>
+      <Button
+        type="submit"
+        size="small"
+        tone={isAvailable ? "leaf" : "quiet"}
+        aria-pressed={isAvailable}
+        aria-label={`В наявності: ${dish.title}`}
+      >
         {isAvailable ? "Є сьогодні" : "Немає"}
       </Button>
       {fetcher.data && (
