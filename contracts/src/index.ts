@@ -3,6 +3,7 @@ export * from "./booking-status.js";
 export * from "./booking.js";
 export * from "./failure.js";
 export * from "./fields.js";
+export * from "./floor.js";
 export * from "./menu.js";
 export * from "./order-quote.js";
 export * from "./order-status.js";
