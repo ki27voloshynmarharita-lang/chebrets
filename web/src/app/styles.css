@@ -95,6 +95,10 @@
     outline-offset: 2px;
   }
 
+  input[type="date"] {
+    appearance: none;
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }
