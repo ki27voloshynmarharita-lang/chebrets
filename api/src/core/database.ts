@@ -50,10 +50,19 @@ export function isDuplicateKey(error: unknown): boolean {
   return error instanceof mongoose.mongo.MongoServerError && error.code === DUPLICATE_KEY;
 }
 
-export async function uniqueOr<Result>(failure: Failure, work: Promise<Result>): Promise<Result> {
+function duplicatedField(error: unknown): string | undefined {
+  const { keyPattern } = error as { keyPattern?: Record<string, unknown> };
+
+  return keyPattern && Object.keys(keyPattern)[0];
+}
+
+export async function uniqueOr<Result>(failure: Failure | ((field?: string) => Failure), work: Promise<Result>): Promise<Result> {
   try {
     return await work;
   } catch (error) {
-    throw isDuplicateKey(error) ? failure : error;
+    if (!isDuplicateKey(error)) {
+      throw error;
+    }
+    throw typeof failure === "function" ? failure(duplicatedField(error)) : failure;
   }
 }
