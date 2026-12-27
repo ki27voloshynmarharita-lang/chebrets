@@ -1,3 +1,5 @@
+import path from "node:path";
+
 import js from "@eslint/js";
 import comments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
@@ -60,6 +62,7 @@ const typescriptFiles = {
   settings: {
     "import-x/resolver-next": [createTypeScriptImportResolver()],
     "import/resolver": { typescript: true },
+    "boundaries/root-path": path.resolve(import.meta.dirname, ".."),
   },
   rules: { ...sizeRules, ...typeRules, ...importRules, ...styleRules, ...namingRules() },
 };
