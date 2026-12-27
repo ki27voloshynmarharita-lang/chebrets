@@ -1,4 +1,5 @@
 import {
+  placeTables,
   type Reschedule,
   restaurantClock,
   seatingIssue,
@@ -40,7 +41,9 @@ export function createSeatingService({ bookings, tables, now }: SeatingOptions) 
         tables.listActive(),
         bookings.takenTables({ date: visit.date, slots: slotsOf(visit) }, bookingId),
       ]);
-      const suitable = active.filter(({ seats }) => seats >= visit.guests).toSorted(bySeats);
+      const suitable = placeTables(active)
+        .filter(({ seats }) => seats >= visit.guests)
+        .toSorted(bySeats);
 
       return suitable.map((table) => ({ ...table, isFree: !taken.includes(table.id) }));
     },
