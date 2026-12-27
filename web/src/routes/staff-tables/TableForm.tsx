@@ -2,12 +2,14 @@ import { type Table, ZONES } from "@chebrets/contracts";
 import { useFetcher } from "react-router";
 
 import type { FormProblem } from "../../lib";
-import { ZONE_LABELS } from "../../modules/booking";
+import { SPOT_CHOICES, ZONE_LABELS } from "../../modules/booking";
 import { CheckField, ConfirmAction, FormShell, SelectField, SubmitButton, TextField } from "../../ui";
 
 const zoneChoices = ZONES.map((value) => ({ value, label: ZONE_LABELS[value] }));
 
-const NEW_TABLE = { label: "", seats: "", zone: "hall", isActive: true };
+const spotChoices = [{ value: "", label: "Автоматично" }, ...SPOT_CHOICES];
+
+const NEW_TABLE = { label: "", seats: "", zone: "hall", isActive: true, spot: "" };
 
 export function TableForm({ table }: { table?: Table }) {
   const values = table ?? NEW_TABLE;
@@ -24,6 +26,9 @@ export function TableForm({ table }: { table?: Table }) {
             </div>
             <TextField label="Місць" name="seats" required inputMode="numeric" defaultValue={values.seats} />
             <SelectField label="Зона" name="zone" choices={zoneChoices} defaultValue={values.zone} />
+            <div className="col-span-2">
+              <SelectField label="Місце на плані" name="spot" choices={spotChoices} defaultValue={values.spot ?? ""} />
+            </div>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <CheckField label="Можна бронювати" name="isActive" defaultChecked={values.isActive} />

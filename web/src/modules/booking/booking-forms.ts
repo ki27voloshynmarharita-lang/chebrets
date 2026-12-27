@@ -24,5 +24,12 @@ export const bookingFormSchema = z
 export const bookingMoveSchema = bookingStatusSchema.extend({ id: z.string() });
 
 export const tableFormSchema = z
-  .object({ label: z.string(), seats: wholeNumberField, zone: z.enum(ZONES), isActive: switchField })
+  .object({
+    label: z.string(),
+    seats: wholeNumberField,
+    zone: z.enum(ZONES),
+    isActive: switchField,
+    spot: z.string().transform((value) => value || null),
+  })
+  .transform((value): unknown => value)
   .pipe(tableInputSchema);
