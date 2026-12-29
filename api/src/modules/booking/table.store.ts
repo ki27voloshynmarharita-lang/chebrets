@@ -15,12 +15,13 @@ export interface TableStore {
   removeUnbooked(id: string): Promise<boolean>;
 }
 
-const labelTaken = () => invalidField("label", "Столик із такою назвою вже є");
+const taken = (field?: string) =>
+  field === "spot" ? invalidField("spot", "Це місце на плані вже зайняте") : invalidField("label", "Столик із такою назвою вже є");
 
 function toTable(stored: TableFields & { _id: Types.ObjectId }): Table {
-  const { label, seats, zone, isActive } = stored;
+  const { label, seats, zone, isActive, spot } = stored;
 
-  return { id: stored._id.toString(), label, seats, zone, isActive };
+  return { id: stored._id.toString(), label, seats, zone, isActive, ...(spot && { spot }) };
 }
 
 export const tableStore: TableStore = {
@@ -42,13 +43,14 @@ export const tableStore: TableStore = {
     return stored && toTable(stored);
   },
 
-  async create(input) {
-    return toTable(await uniqueOr(labelTaken(), tableModel.create(input)));
+  async create({ spot, ...fields }) {
+    return toTable(await uniqueOr(taken, tableModel.create(spot ? { ...fields, spot } : fields)));
   },
 
-  async update(id, input) {
-    const updating = tableModel.findByIdAndUpdate(id, input, { returnDocument: "after" }).lean().exec();
-    const stored = await uniqueOr(labelTaken(), updating);
+  async update(id, { spot, ...fields }) {
+    const changes = spot ? { ...fields, spot } : { ...fields, $unset: { spot: 1 } };
+    const updating = tableModel.findByIdAndUpdate(id, changes, { returnDocument: "after" }).lean().exec();
+    const stored = await uniqueOr(taken, updating);
 
     return stored && toTable(stored);
   },
