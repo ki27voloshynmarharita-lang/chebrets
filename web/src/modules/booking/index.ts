@@ -13,6 +13,7 @@ export {
 export { bookingFormSchema, bookingMoveSchema, rescheduleFormSchema, tableFormSchema } from "./booking-forms";
 export { BookingCard } from "./BookingCard";
 export { BookingMoves } from "./BookingMoves";
+export { SPOT_CHOICES } from "./floor-layout";
 export { ZONE_LABELS } from "./labels";
 export { TablePicker } from "./TablePicker";
 export { readVisitSearch } from "./visit-search";

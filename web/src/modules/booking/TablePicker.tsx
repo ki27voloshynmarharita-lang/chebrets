@@ -1,14 +1,28 @@
-import type { TableOffer } from "@chebrets/contracts";
+import { SPOT_IDS, type TableOffer } from "@chebrets/contracts";
 
-import { countOf } from "../../lib";
 import { EmptyNote } from "../../ui";
 
-import { SEAT_FORMS, ZONE_LABELS } from "./labels";
-import { TableGlyph } from "./TableGlyph";
+import { SPOT_LAYOUT } from "./floor-layout";
+import { FloorPlan, type PlacedOffer } from "./FloorPlan";
+import { TableCard } from "./TableCard";
 
 interface TablePickerProps {
   offers: TableOffer[];
   selectedId?: string | undefined;
+}
+
+const spotOf = ({ spot }: TableOffer) => (spot ? SPOT_LAYOUT[spot] : undefined);
+
+const spotOrder = ({ offer }: PlacedOffer) => SPOT_IDS.findIndex((spot) => spot === offer.spot);
+
+function placedOnPlan(offers: TableOffer[]): PlacedOffer[] {
+  return offers
+    .flatMap((offer) => {
+      const layout = spotOf(offer);
+
+      return layout ? [{ offer, layout }] : [];
+    })
+    .toSorted((first, second) => spotOrder(first) - spotOrder(second));
 }
 
 export function TablePicker({ offers, selectedId }: TablePickerProps) {
@@ -22,24 +36,21 @@ export function TablePicker({ offers, selectedId }: TablePickerProps) {
     );
   }
 
+  const rest = offers.filter((offer) => !spotOf(offer));
+
   return (
-    <fieldset>
-      <legend className="mb-3 font-display text-3xl font-semibold">Оберіть столик</legend>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {offers.map(({ id, label, seats, zone, isFree }) => (
-          <li key={id} className="min-w-0">
-            <label className="grid h-full justify-items-center gap-1 rounded-2xl border-2 border-line bg-card p-4 text-center transition-colors has-checked:border-leaf has-checked:bg-leaf-tint has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-bloom has-disabled:bg-tint has-disabled:text-muted has-enabled:hover:border-leaf">
-              <input type="radio" name="tableId" value={id} disabled={!isFree} defaultChecked={id === firstFree.id} className="sr-only" />
-              <TableGlyph seats={seats} />
-              <span className="font-semibold">{label}</span>
-              <span className="text-base">
-                {ZONE_LABELS[zone]}, {countOf(seats, SEAT_FORMS)}
-              </span>
-              {!isFree && <span className="text-base font-semibold">Зайнято</span>}
-            </label>
-          </li>
-        ))}
-      </ul>
+    <fieldset className="min-w-0">
+      <legend className="mb-3 font-display text-3xl font-semibold">Оберіть столик на плані</legend>
+      <FloorPlan placed={placedOnPlan(offers)} defaultId={firstFree.id} />
+      {rest.length > 0 && (
+        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
+          {rest.map((offer) => (
+            <li key={offer.id} className="min-w-0">
+              <TableCard offer={offer} isDefault={offer.id === firstFree.id} />
+            </li>
+          ))}
+        </ul>
+      )}
     </fieldset>
   );
 }
